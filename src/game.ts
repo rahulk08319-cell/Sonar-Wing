@@ -973,6 +973,7 @@ export class SonarWingGame {
     this.audio.updateListener(this.batX, this.batY);
     // Free dramatic Orientation Preview Pulse when entering a cave!
     this.emitSonarPulse(1.0, true);
+    this.syncUiNow();
   }
 
   public startSwarmRun(): void {
@@ -1025,6 +1026,7 @@ export class SonarWingGame {
     this.bossBannerTimer = 3.8;
     // Soft preview shimmer pulse to orient the player in the endless void
     this.emitSonarPulse(0.65, true);
+    this.syncUiNow();
   }
 
   private spawnSwarmChunkAhead(): void {
@@ -1247,6 +1249,7 @@ export class SonarWingGame {
     this.audio.updateWallProximity(null, null, 999, 0, false);
     const target = bp ?? this.activeCustomBlueprint ?? this.save.customCaves[0] ?? createStarterBlueprint();
     this.activeCustomBlueprint = target;
+    this.syncUiNow();
     // Wait one tick after UI reveals #editor-overlay so canvas measures real layout size
     requestAnimationFrame(() => {
       this.editor.open(target);
@@ -1268,6 +1271,7 @@ export class SonarWingGame {
     this.resetBatToStart();
     this.audio.updateListener(this.batX, this.batY);
     this.emitSonarPulse(1.0, true);
+    this.syncUiNow();
   }
 
   private returnToTitle(): void {
@@ -1276,6 +1280,7 @@ export class SonarWingGame {
     this.cave = generateCave(Math.max(2, this.save.highestLevel), false, today);
     this.resetBatToStart();
     this.positionTitlePreview();
+    this.syncUiNow();
   }
 
   public triggerActiveAbility(): boolean {
