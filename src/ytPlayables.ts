@@ -69,6 +69,8 @@ class YouTubePlayablesBridge {
   private lastWarnReportMs = 0;
   private lastSentScore = -1;
   private lastInterstitialMs = 0;
+  private loadDataSettled = false;
+  private activeLoadPromise: Promise<string | null> | null = null;
 
   private getSdk(): typeof ytgame | undefined {
     return typeof ytgame !== 'undefined' ? ytgame : undefined;
@@ -198,26 +200,40 @@ class YouTubePlayablesBridge {
     return 'en';
   }
 
-  public async loadData(timeoutMs = 2500): Promise<string | null> {
+  public async loadData(timeoutMs = 3500): Promise<string | null> {
     const sdk = this.getSdk();
-    if (!sdk?.IN_PLAYABLES_ENV || !sdk.game?.loadData) return null;
-    try {
-      const raw = await Promise.race([
-        sdk.game.loadData(),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs)),
-      ]);
-      if (typeof raw === 'string' && raw.trim().length > 0) {
-        return raw;
-      }
-    } catch {
-      this.logWarning();
+    if (!sdk?.IN_PLAYABLES_ENV || !sdk.game?.loadData) {
+      this.loadDataSettled = true;
+      return null;
     }
-    return null;
+    if (this.activeLoadPromise) {
+      return this.activeLoadPromise;
+    }
+    this.activeLoadPromise = (async () => {
+      try {
+        const raw = await Promise.race([
+          sdk.game.loadData(),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs)),
+        ]);
+        if (typeof raw === 'string' && raw.trim().length > 0) {
+          return raw;
+        }
+      } catch {
+        this.logWarning();
+      } finally {
+        this.loadDataSettled = true;
+      }
+      return null;
+    })();
+    return this.activeLoadPromise;
   }
 
   public async saveData(serialized: string): Promise<boolean> {
     const sdk = this.getSdk();
     if (!sdk?.IN_PLAYABLES_ENV || !sdk.game?.saveData) return false;
+    if (!this.loadDataSettled) {
+      await this.loadData();
+    }
     try {
       const wellFormed = ensureWellFormedUtf16(serialized);
       if (!isSaveWithinSizeLimit(wellFormed)) {

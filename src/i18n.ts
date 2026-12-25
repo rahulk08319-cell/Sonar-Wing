@@ -6,6 +6,10 @@
 export interface LocalizedStrings {
   play: string;
   playCavePrefix: string;
+  titleSubtitle: string;
+  controlsMain: string;
+  controlsWarn: string;
+  hudHint: string;
   dailyCave: string;
   blindSwarm: string;
   loadout: string;
@@ -34,6 +38,10 @@ export interface LocalizedStrings {
 const EN_STRINGS: LocalizedStrings = {
   play: 'PLAY',
   playCavePrefix: 'PLAY CAVE',
+  titleSubtitle: 'NAVIGATE THE PITCH-BLACK CAVERNS BY SOUND',
+  controlsMain: 'DRAG / WASD: STEER • SPACE: PING • Q/E: ABILITY • H: HUM',
+  controlsWarn: 'LOUD PULSES REACH FARTHER — BUT WAKE SLEEPING OWLS',
+  hudHint: 'DRAG OR WASD: FLY • SPACE: PING • Q/E: ABILITY • H/SHIFT: HUM',
   dailyCave: 'DAILY CAVE',
   blindSwarm: 'BLIND SWARM',
   loadout: 'LOADOUT',
@@ -63,6 +71,10 @@ const LOCALE_OVERRIDES: Record<string, Partial<LocalizedStrings>> = {
   es: {
     play: 'JUGAR',
     playCavePrefix: 'JUGAR CUEVA',
+    titleSubtitle: 'NAVEGA POR CAVERNAS OSCURAS USANDO EL SONIDO',
+    controlsMain: 'ARRASTRAR / WASD: VOLAR • ESPACIO: PULSO • Q/E: HABILIDAD • H: ZUMBIDO',
+    controlsWarn: 'LOS PULSOS FUERTES LLEGAN MÁS LEJOS — PERO DESPIERTAN A LOS BÚHOS',
+    hudHint: 'ARRASTRA O WASD: VOLAR • ESPACIO: PULSO • Q/E: HABILIDAD • H/SHIFT: ZUMBIDO',
     dailyCave: 'CUEVA DIARIA',
     blindSwarm: 'ENJAMBRE CIEGO',
     loadout: 'EQUIPO',
@@ -90,6 +102,10 @@ const LOCALE_OVERRIDES: Record<string, Partial<LocalizedStrings>> = {
   pt: {
     play: 'JOGAR',
     playCavePrefix: 'JOGAR CAVERNA',
+    titleSubtitle: 'NAVEGUE PELAS CAVERNAS ESCURAS PELO SOM',
+    controlsMain: 'ARRASTAR / WASD: VOAR • ESPAÇO: PULSO • Q/E: HABILIDADE • H: ZUMBIDO',
+    controlsWarn: 'PULSOS ALTOS VÃO MAIS LONGE — MAS ACORDAM CORUJAS',
+    hudHint: 'ARRASTE OU WASD: VOAR • ESPAÇO: PULSO • Q/E: HABILIDADE • H/SHIFT: ZUMBIDO',
     dailyCave: 'CAVERNA DIÁRIA',
     blindSwarm: 'ENXAME CEGO',
     loadout: 'EQUIPAMENTO',
@@ -117,6 +133,10 @@ const LOCALE_OVERRIDES: Record<string, Partial<LocalizedStrings>> = {
   fr: {
     play: 'JOUER',
     playCavePrefix: 'JOUER GROTTE',
+    titleSubtitle: 'NAVIGUEZ DANS LES CAVERNES OBSCURES AU SON',
+    controlsMain: 'GLISSER / WASD: VOLER • ESPACE: SONAR • Q/E: POUVOIR • H: BOURDON',
+    controlsWarn: 'LES ONDES FORTES PORTENT LOIN — MAIS RÉVEILLENT LES HIBOUX',
+    hudHint: 'GLISSER OU WASD: VOLER • ESPACE: SONAR • Q/E: POUVOIR • H/SHIFT: BOURDON',
     dailyCave: 'GROTTE DU JOUR',
     blindSwarm: 'ESSAIM AVEUGLE',
     loadout: 'ÉQUIPEMENT',
@@ -144,6 +164,10 @@ const LOCALE_OVERRIDES: Record<string, Partial<LocalizedStrings>> = {
   de: {
     play: 'SPIELEN',
     playCavePrefix: 'HÖHLE SPIELEN',
+    titleSubtitle: 'FLIEGE DURCH STOCKDUNKLE HÖHLEN PER ECHO',
+    controlsMain: 'ZIEHEN / WASD: FLUG • LEERTASTE: ECHO • Q/E: KRAFT • H: SUMMEN',
+    controlsWarn: 'LAUTE IMPULSE REICHEN WEITER — DOCH WECKEN SCHLAFENDE EULEN',
+    hudHint: 'ZIEHEN / WASD: FLUG • LEERTASTE: ECHO • Q/E: KRAFT • H/SHIFT: SUMMEN',
     dailyCave: 'TAGESHÖHLE',
     blindSwarm: 'BLINDER SCHWARM',
     loadout: 'AUSRÜSTUNG',
@@ -171,6 +195,10 @@ const LOCALE_OVERRIDES: Record<string, Partial<LocalizedStrings>> = {
   ja: {
     play: 'プレイ',
     playCavePrefix: '洞窟プレイ',
+    titleSubtitle: '音を頼りに漆黒の洞窟を飛び抜けろ',
+    controlsMain: 'ドラッグ / WASD: 移動 • SPACE: ソナー • Q/E: スキル • H: ハミング',
+    controlsWarn: '強いソナーは遠くまで届く — だが眠るフクロウを起こす',
+    hudHint: 'ドラッグ / WASD: 飛行 • SPACE: ソナー • Q/E: スキル • H/SHIFT: ハミング',
     dailyCave: 'デイリー洞窟',
     blindSwarm: 'ブラインド・スウォーム',
     loadout: '装備',
@@ -198,6 +226,10 @@ const LOCALE_OVERRIDES: Record<string, Partial<LocalizedStrings>> = {
   ko: {
     play: '플레이',
     playCavePrefix: '동굴 플레이',
+    titleSubtitle: '소리에 의존해 칠흑 같은 동굴을 비행하세요',
+    controlsMain: '드래그 / WASD: 비행 • SPACE: 음파 • Q/E: 능력 • H: 허밍',
+    controlsWarn: '강한 음파는 더 멀리 닿지만 — 잠든 부엉이를 깨웁니다',
+    hudHint: '드래그 / WASD: 비행 • SPACE: 음파 • Q/E: 능력 • H/SHIFT: 허밍',
     dailyCave: '일일 동굴',
     blindSwarm: '블라인드 스웜',
     loadout: '장비',

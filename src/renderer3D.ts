@@ -223,9 +223,9 @@ export async function loadAssets3D(): Promise<Assets3D> {
     gltfLoader.loadAsync('assets/models/boss_bat.glb'),
     gltfLoader.loadAsync('assets/models/moth.glb'),
     gltfLoader.loadAsync('assets/models/owl.glb'),
-    texLoader.loadAsync('assets/textures/cave_rock.png'),
-    texLoader.loadAsync('assets/textures/cave_rock_normal.png'),
-    texLoader.loadAsync('assets/textures/cave_rock_roughness.png'),
+    texLoader.loadAsync('assets/textures/cave_rock.webp'),
+    texLoader.loadAsync('assets/textures/cave_rock_normal.webp'),
+    texLoader.loadAsync('assets/textures/cave_rock_roughness.webp'),
   ]);
 
   colorMap.colorSpace = THREE.SRGBColorSpace;

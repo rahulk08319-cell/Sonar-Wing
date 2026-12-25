@@ -150,6 +150,9 @@ export class UIController {
   private btnOpenEditor: HTMLButtonElement;
   private btnTitleDailyBoard: HTMLButtonElement;
   private titleStreak: HTMLElement;
+  private titleSubtitle: HTMLElement;
+  private titleControlsMain: HTMLElement;
+  private titleControlsWarn: HTMLElement;
 
   private customizeModalTitle: HTMLElement;
   private customizeProgress: HTMLElement;
@@ -263,6 +266,9 @@ export class UIController {
     this.btnOpenEditor = req('btn-open-editor');
     this.btnTitleDailyBoard = req('btn-title-daily-board');
     this.titleStreak = req('title-streak');
+    this.titleSubtitle = req('title-subtitle');
+    this.titleControlsMain = req('title-controls-main');
+    this.titleControlsWarn = req('title-controls-warn');
 
     this.customizeModalTitle = req('customize-modal-title');
     this.customizeProgress = req('customize-progress');
@@ -778,6 +784,10 @@ export class UIController {
 
   public applyLocalization(): void {
     const t = getUiStrings();
+    this.titleSubtitle.textContent = t.titleSubtitle;
+    this.titleControlsMain.textContent = t.controlsMain;
+    this.titleControlsWarn.textContent = t.controlsWarn;
+    this.hudHint.textContent = t.hudHint;
     this.btnOpenEditor.textContent = t.caveEditor;
     this.btnTitleDailyBoard.textContent = t.leaderboard;
     this.btnClearedBoard.textContent = t.board;

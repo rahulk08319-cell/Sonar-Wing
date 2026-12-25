@@ -352,6 +352,20 @@ export class SonarWingGame {
     this.keys.clear();
   }
 
+  private pauseLoopForSystem(): void {
+    if (this.rafId !== 0) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
+    }
+  }
+
+  private resumeLoopIfNeeded(): void {
+    if (this.rafId === 0 && !this.systemPaused && !this.adInProgress) {
+      this.lastFrameMs = performance.now();
+      this.rafId = requestAnimationFrame(this.loop);
+    }
+  }
+
   private bindPlayablesLifecycle(): void {
     const initialAudioEnabled = ytPlayables.isAudioEnabled();
     this.audio.setSystemAudioEnabled(initialAudioEnabled);
@@ -365,6 +379,7 @@ export class SonarWingGame {
     this.unsubPlayablesPause = ytPlayables.onPause(() => {
       this.systemPaused = true;
       this.paused = true;
+      this.pauseLoopForSystem();
       this.clearActiveInputs();
       this.audio.setSystemPaused(true);
       this.ui.setSystemPaused(true);
@@ -382,6 +397,7 @@ export class SonarWingGame {
       this.lastFrameMs = performance.now();
       this.audio.setSystemAudioEnabled(ytPlayables.isAudioEnabled());
       this.ui.syncMuted(this.audio.isMuted());
+      this.resumeLoopIfNeeded();
       void ytPlayables.getLanguage().then((tag) => {
         setActiveLocale(tag);
         this.ui.applyLocalization();
@@ -394,6 +410,7 @@ export class SonarWingGame {
     if (!ytPlayables.canRequestInterstitial()) return;
     this.adInProgress = true;
     this.paused = true;
+    this.pauseLoopForSystem();
     this.clearActiveInputs();
     this.audio.setSystemPaused(true);
     this.ui.setAdButtonsBusy(true);
@@ -407,6 +424,7 @@ export class SonarWingGame {
         this.paused = false;
         this.audio.setSystemAudioEnabled(ytPlayables.isAudioEnabled());
         this.audio.setSystemPaused(false);
+        this.resumeLoopIfNeeded();
       }
     }
   }
@@ -481,6 +499,7 @@ export class SonarWingGame {
     }
     this.adInProgress = true;
     this.paused = true;
+    this.pauseLoopForSystem();
     this.clearActiveInputs();
     this.audio.setSystemPaused(true);
     this.ui.setAdButtonsBusy(true);
@@ -496,6 +515,7 @@ export class SonarWingGame {
         this.paused = false;
         this.audio.setSystemAudioEnabled(ytPlayables.isAudioEnabled());
         this.audio.setSystemPaused(false);
+        this.resumeLoopIfNeeded();
       }
     }
 
@@ -561,6 +581,7 @@ export class SonarWingGame {
     const screenTarget: 'cleared' | 'gameover' = this.screen === 'cleared' ? 'cleared' : 'gameover';
     this.adInProgress = true;
     this.paused = true;
+    this.pauseLoopForSystem();
     this.clearActiveInputs();
     this.audio.setSystemPaused(true);
     this.ui.setAdButtonsBusy(true);
@@ -576,6 +597,7 @@ export class SonarWingGame {
         this.paused = false;
         this.audio.setSystemAudioEnabled(ytPlayables.isAudioEnabled());
         this.audio.setSystemPaused(false);
+        this.resumeLoopIfNeeded();
       }
     }
 
@@ -1908,6 +1930,10 @@ export class SonarWingGame {
   }
 
   private loop = (nowMs: number): void => {
+    if (this.systemPaused || this.adInProgress) {
+      this.rafId = 0;
+      return;
+    }
     const rawDt = (nowMs - this.lastFrameMs) / 1000;
     this.lastFrameMs = nowMs;
     const dt = Math.min(0.05, Math.max(0.001, rawDt));
